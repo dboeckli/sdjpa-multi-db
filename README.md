@@ -1,5 +1,13 @@
 # Spring Data JPA Multiple Database Project
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-multi-db/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-multi-db/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-multi-db&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-multi-db)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-multi-db&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-multi-db)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-multi-db&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-multi-db)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-multi-db&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-multi-db)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-multi-db&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-multi-db)
+
 Spring Boot 4 / Spring Data JPA demo project on **Java 25** (enforced by the maven-enforcer plugin),
 demonstrating three independent databases in one application — `cardholderdb`, `carddb` and `pandb` —
 each with its own datasource configuration, entities, repositories and Flyway migrations, running
@@ -186,51 +194,15 @@ provides MySQL.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
 
 ```powershell
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-opencode-tooling:latest `
+sbx run docker.io/domboeckli/sbx-opencode:latest `
     --skills=off `
-    --static-mcp idea `
-    . `
-    "C:\development\maven-repo:ro"
-```
-
-Start the sandbox with Kubernetes support:
-
-```powershell
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-opencode-tooling:latest `
-    --skills=off `
-    --static-mcp idea `
-    . `
-    "C:\development\maven-repo:ro" `
-    "$env:USERPROFILE\.kube:ro"
-```
-
-Claude Code (Home) and Mammouth Code variants:
-
-```powershell
-sbx run claude `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-claude-tooling:latest `
-    --skills=off `
-    --static-mcp idea `
-    . `
-    "C:\development\maven-repo:ro"
-```
-
-```powershell
-sbx run "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=mammouth-agent" `
-    --kit-arg imageTag=latest `
-    --skills=off `
-    --static-mcp idea `
+    --static-mcp idea,k8s,docker `
     . `
     "C:\development\maven-repo:ro"
 ```
@@ -251,3 +223,8 @@ one) or start via `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2`.
 The sandbox mounts the repo via filesystem passthrough, which blocks symlinks — Spotless's `npm install`
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
